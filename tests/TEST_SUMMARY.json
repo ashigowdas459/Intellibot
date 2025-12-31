@@ -1,0 +1,71 @@
+{
+  "test_run_date": "2025-12-31 23:36:19",
+  "scenarios": [
+    {
+      "name": "Scenario 1: Valid Invoice - All Fields Present",
+      "passed": true,
+      "message": "Expected: Complete extraction with Verified status | Actual: {'invoice_id': 'INV-0002', 'date': '2025-03-10', 'vendor_email': 'support@techsolutions.com', 'amount': '$363', 'amount_float': 363.0, 'status': 'Verified'} | Reason: All validations passed successfully",
+      "timestamp": "2025-12-31T23:36:20.799276"
+    },
+    {
+      "name": "Scenario 2: Missing Invoice ID - Should Fail",
+      "passed": false,
+      "message": "Expected: None (rejection) | Actual: {'invoice_id': 'INV-0002', 'date': '2025-12-17', 'vendor_email': 'support@techsolutions.com', 'amount': '$855', 'amount_float': 855.0, 'status': 'Verified'} | Reason: Should have failed at invoice_id validation check",
+      "timestamp": "2025-12-31T23:36:22.306565"
+    },
+    {
+      "name": "Scenario 3: Invalid Amount Format - Should Fail",
+      "passed": false,
+      "message": "Expected: None (rejection) | Actual: {'invoice_id': 'INV-10234', 'date': '2025-08-28', 'vendor_email': 'support@techsolutions.com', 'amount': '$296', 'amount_float': 296.0, 'status': 'Review'} | Reason: Should have failed at float() conversion",
+      "timestamp": "2025-12-31T23:36:23.817614"
+    },
+    {
+      "name": "Scenario 4: Low OCR Confidence - Flag for Review",
+      "passed": true,
+      "message": "Expected: Status='Review' for low confidence | Actual: Status='Review' | Reason: Confidence < 0.6 correctly triggers Review status (attempt 2)",
+      "timestamp": "2025-12-31T23:36:26.833819"
+    },
+    {
+      "name": "Scenario 5: Unknown Field Name - Returns None",
+      "passed": true,
+      "message": "Expected: None | Actual: None | Reason: INTENDED - Undefined field 'phone_number' correctly returns None",
+      "timestamp": "2025-12-31T23:36:26.834367"
+    },
+    {
+      "name": "Scenario 6: Email Extraction - Multiple Formats",
+      "passed": true,
+      "message": "Expected: Pattern [\\w\\.-]+@[\\w\\.-]+ validated | Actual: All 4 test cases passed | Reason: Email regex correctly handles valid/invalid formats",
+      "timestamp": "2025-12-31T23:36:26.835516"
+    },
+    {
+      "name": "Scenario 7: Amount Regex Validation",
+      "passed": false,
+      "message": "Expected: Strict $ format enforced | Actual: 'Invalid: $100.1' expected None, got $100 | Reason: Amount regex validation failed",
+      "timestamp": "2025-12-31T23:36:26.837287"
+    },
+    {
+      "name": "Scenario 8: Date Extraction - ISO Format",
+      "passed": true,
+      "message": "Expected: Pattern \\d{4}-\\d{2}-\\d{2} validated | Actual: All 4 test cases passed | Reason: Regex correctly enforces ISO format only, rejects US/slash formats",
+      "timestamp": "2025-12-31T23:36:26.838450"
+    },
+    {
+      "name": "Scenario 9: Multiple Matches - First Match",
+      "passed": true,
+      "message": "Expected: First match 'INV-00001' | Actual: INV-00001 | Reason: re.search() correctly returns first regex match when multiple patterns exist",
+      "timestamp": "2025-12-31T23:36:26.839318"
+    },
+    {
+      "name": "Scenario 10: Confidence Threshold Logic",
+      "passed": true,
+      "message": "Expected: Threshold rule (>= 0.6 → 'Verified', < 0.6 → 'Review') | Actual: All 4 boundary conditions correct | Reason: Confidence threshold logic working correctly",
+      "timestamp": "2025-12-31T23:36:26.839872"
+    }
+  ],
+  "overall": {
+    "total_tests": 10,
+    "passed": 7,
+    "failed": 3,
+    "success_rate": "70.0%"
+  }
+}
